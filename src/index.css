@@ -1,0 +1,68 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Plus Jakarta Sans Variable', system-ui, sans-serif;
+
+  --color-page: #f4f6fa;      /* app background */
+  --color-surface: #ffffff;   /* cards, sidebar */
+  --color-line: #e4e8ef;      /* borders */
+  --color-line-soft: #eef1f5;
+  --color-ink: #172033;       /* main text */
+  --color-muted: #5f6b7e;     /* secondary text */
+  --color-faint: #8a94a6;
+
+  --color-primary: #3557e6;
+  --color-primary-dark: #2643c4;
+  --color-primary-soft: #eef2fe;
+
+  --color-p-critical: #e5484d;
+  --color-p-high: #f08c2e;
+  --color-p-medium: #2f9e8f;
+  --color-p-low: #8a94a6;
+
+  --color-success: #23966f;
+  --color-warning: #d68a00;
+
+  --shadow-card: 0 1px 2px rgb(23 32 51 / 0.04), 0 1px 3px rgb(23 32 51 / 0.04);
+  --shadow-pop: 0 12px 32px -8px rgb(23 32 51 / 0.18), 0 2px 6px rgb(23 32 51 / 0.06);
+}
+
+html {
+  font-feature-settings: 'tnum' 1, 'cv11' 1;
+}
+
+body {
+  @apply bg-page text-ink font-sans antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+
+@keyframes toast-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Reusable component classes */
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50;
+}
+@utility btn-primary { @apply btn bg-primary text-white shadow-sm hover:bg-primary-dark; }
+@utility btn-secondary { @apply btn border border-line bg-surface text-ink shadow-sm hover:bg-page; }
+@utility btn-ghost { @apply btn text-muted hover:bg-page hover:text-ink; }
+@utility btn-danger { @apply btn border border-p-critical/30 bg-surface text-p-critical hover:bg-p-critical/5; }
+@utility btn-sm { @apply px-3 py-1.5 text-[13px]; }
+
+@utility field-label { @apply mb-1.5 block text-sm font-semibold text-ink; }
+@utility field-input {
+  @apply block w-full rounded-lg border border-line bg-surface px-3.5 py-2.5 text-sm text-ink shadow-sm placeholder:text-faint
+    focus:border-primary focus:outline-none focus:ring-4 focus:ring-primary/10;
+}
+@utility card { @apply rounded-xl border border-line bg-surface shadow-(--shadow-card); }
+@utility card-title { @apply text-[15px] font-semibold text-ink; }
